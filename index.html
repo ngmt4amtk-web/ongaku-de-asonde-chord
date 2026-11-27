@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>おんがくで あそんでみた</title>
+<title>おんがくで あそんでみた コード編</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{min-height:100%;background:#F6F0FF}
@@ -113,7 +113,7 @@ h1{font-size:30px;letter-spacing:.02em}
 .bar .bblock{display:block;width:100%;height:44px;border-radius:12px;background:var(--bc)}
 .bar .bemoji{font-size:26px;line-height:1.2}
 .bar .bword{font-size:22px;font-weight:700;line-height:1.3}
-.bar .bname{font-size:13px;color:#8d85a8}
+.bar .bname{font-size:24px;font-weight:700;color:#3A3350}
 .bar.now{border-color:#FFC94D;box-shadow:0 0 0 5px rgba(255,201,77,.24)}
 .bar.pickable{border-style:dashed;border-color:#cfc7e6}
 
@@ -217,14 +217,16 @@ body.adult .glabel b.adultOnly{display:block}
 .titleInput{display:block;width:100%;font-family:inherit;font-size:20px;line-height:1.4;color:#3A3350;background:#fff;border:2px solid #E9E3F5;border-radius:14px;min-height:56px;padding:10px 14px;-webkit-appearance:none;appearance:none}
 .titleInput:focus{outline:none;border-color:#C9BFE0}
 .titleInput::placeholder{color:#9b93b4}
+.mood canvas{width:120px;height:70px;max-width:100%}
+.map{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:start}.mapGroups .progCard{margin-left:18px}.mapGroupTitle{position:relative;z-index:1;margin-top:8px}.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mapRoot,.mapGroups{position:relative}.mapRoot{align-self:start;background:#DCEEFF;border-radius:50%;width:60px;height:60px;display:grid;place-items:center;font-weight:700}.mapGroups{min-width:0}.mapGroupTitle{display:inline-block;background:#F3EFFF;border-radius:18px;padding:4px 10px;font-size:15px}.progCard{cursor:pointer;border:4px solid transparent;padding:10px;margin:8px 0}.progCard.on{border-color:#7C6BF0;box-shadow:0 0 0 4px rgba(124,107,240,.16)}.progCard strong{font-size:19px}.progTip{font-size:14px;color:#7b7298}.progNodes{display:flex;align-items:center;justify-content:space-between;gap:0}.progNode{min-width:44px;min-height:44px;width:44px;height:44px;padding:0;border-radius:50%;font-size:15px;border:3px solid transparent;box-shadow:none}.progNode.root{border-color:#7C6BF0}.arrow{font-size:13px}.degree{font-size:13px;color:#7b7298}
 </style>
 </head>
 <body>
 
 <header>
   <div class="dots hide" id="dots">
-    <div class="dot" data-i="1"><span>1</span><em>きぶん</em></div>
-    <div class="dot" data-i="2"><span>2</span><em>ばんそう</em></div>
+    <div class="dot" data-i="1"><span>1</span><em>コード</em></div>
+    <div class="dot" data-i="2"><span>2</span><em>しんこう</em></div>
     <div class="dot" data-i="3"><span>3</span><em>メロディ</em></div>
     <div class="dot" data-i="4"><span>4</span><em>できた</em></div>
   </div>
@@ -235,8 +237,8 @@ body.adult .glabel b.adultOnly{display:block}
 
   <!-- ===== 0. はじめ ===== -->
   <section class="screen on" id="s0">
-    <h1>おんがくで あそんでみた</h1>
-    <p class="lead">きぶんを えらんで、音を おくだけ。<br>きみの <ruby>曲<rt>きょく</rt></ruby>が できるよ</p>
+    <h1>おんがくで あそんでみた コード編</h1>
+    <p class="lead">すきな コードを えらんで、有名な 進行に のせて、音を おくだけ。</p>
 
     <div class="titleBox">
       <label class="titleLabel" for="titleStart"><ruby>曲<rt>きょく</rt></ruby>の タイトル</label>
@@ -248,9 +250,9 @@ body.adult .glabel b.adultOnly{display:block}
       <p class="mini" style="margin-bottom:6px">あそびかた</p>
       <div class="two">
         <button class="modeBtn on" id="modeKantan">かんたん<span class="sub">はじめての 人むけ</span></button>
-        <button class="modeBtn" id="modeJikkuri">じっくり<span class="sub">ばんそうの ひびきも、音の ながさも えらべる</span></button>
+        <button class="modeBtn" id="modeJikkuri">じっくり<span class="sub">しんこうの コードを 1つずつ かえられる。音の ながさも えらべる</span></button>
       </div>
-      <p class="hint" id="modeHint">ばんそうは きぶんで きまるよ。音の ながさは みんな おなじ。</p>
+      <p class="hint" id="modeHint">しんこうを えらぼう。音の ながさは みんな おなじ。</p>
     </div>
 
     <div id="savedBox"></div>
@@ -258,8 +260,8 @@ body.adult .glabel b.adultOnly{display:block}
 
   <!-- ===== 1. きぶん ===== -->
   <section class="screen" id="s1">
-    <h2>きぶんを えらぶ</h2>
-    <p class="mini">カードを おすと、その きぶんの 音が なるよ</p>
+    <h2>コードを えらぶ</h2>
+    <p class="mini">カードを おすと 音が なるよ</p>
     <div class="moods" id="moods"></div>
     <div class="btnRow" style="margin-top:14px">
       <button class="ghost" id="diceMood">おまかせ 🎲</button>
@@ -272,9 +274,9 @@ body.adult .glabel b.adultOnly{display:block}
 
   <!-- ===== 2. ばんそう ===== -->
   <section class="screen" id="s2">
-    <h2>ばんそうを きく</h2>
-    <p class="mini"><ruby>伴奏<rt>ばんそう</rt></ruby>は、うたの うしろで なる 音。<ruby>小節<rt>しょうせつ</rt></ruby>は <ruby>曲<rt>きょく</rt></ruby>の 1つの へや。4つの へやで 1つの <ruby>曲<rt>きょく</rt></ruby>に なるよ。</p>
-    <p class="mini">へやの 色は <ruby>和音<rt>わおん</rt></ruby>。いくつかの 音を いっしょに ならした ひびきだよ。</p>
+    <h2>有名な <ruby>進行<rt>しんこう</rt></ruby>を えらぶ</h2>
+    <p class="mini">えらんだ コードから えだが のびているよ。えだの コードを おすと 音が なる。えだを えらぶと 4つの へやに はいるよ。</p>
+    <div class="map" id="progMap"><svg id="mapLines" aria-hidden="true"></svg><div class="mapRoot" id="mapRoot"></div><div class="mapGroups" id="mapGroups"></div></div>
     <div class="bars" id="bars"></div>
     <div class="chordPanel hide" id="chordPanel"></div>
     <button class="big" id="playBanso" style="margin-top:12px">▶ きいてみる</button>
@@ -290,7 +292,7 @@ body.adult .glabel b.adultOnly{display:block}
     </div>
     <div class="row2">
       <button class="back" data-go="1">◀ もどる</button>
-      <button class="big blue" id="toMelody">この <ruby>伴奏<rt>ばんそう</rt></ruby>で メロディを つくる ▶</button>
+      <button class="big blue" id="toMelody" disabled>この <ruby>進行<rt>しんこう</rt></ruby>で メロディを つくる ▶</button>
     </div>
   </section>
 
@@ -758,68 +760,20 @@ var CH = {
 };
 
 // きぶんの定義。scale は 8つの音（ひくい順）。pros は 3つ以上の コード進行。
-var MOODS = [
-  {
-    id:'akarui', emoji:'☀️', name:'あかるい', card:'#FFF3CF', tip:'おひさま みたいな 音',
-    scale:[60,62,64,67,69,72,74,76],
-    pros:[
-      {c:['C','G','Am','F'], w:['ほっとする','はずむ','やさしい','おちつく']},
-      {c:['C','F','G','C'], w:['はじまり','ひろがる','もりあがる','おわる']},
-      {c:['C','Am','F','G'], w:['きらきら','しみじみ','ぽかぽか','すすむ']}
-    ],
-    pick:[['C','ほっとする'],['G','はずむ'],['Am','やさしい'],['F','おちつく'],['Dm','ちょっと さみしい'],['Em','そわそわ']]
-  },
-  {
-    id:'yasashii', emoji:'🌸', name:'やさしい', card:'#FFEAF2', tip:'はなの かおり みたいな 音',
-    scale:[65,67,69,72,74,77,79,81],
-    pros:[
-      {c:['F','C','Dm','Bb'], w:['ぽかぽか','おちつく','しっとり','ひろがる']},
-      {c:['F','Dm','Bb','C'], w:['はじまり','しんみり','ひろがる','ながれる']},
-      {c:['Bb','F','C','F'], w:['ふんわり','あったかい','すすむ','おちつく']}
-    ],
-    pick:[['F','ぽかぽか'],['C','おちつく'],['Dm','しっとり'],['Bb','ひろがる'],['Am','さみしい'],['Gm','しずか']]
-  },
-  {
-    id:'setsunai', emoji:'🌧', name:'せつない', card:'#E8F0FF', tip:'あめの ひ みたいな 音',
-    scale:[57,60,62,64,67,69,72,74],
-    pros:[
-      {c:['Am','F','C','G'], w:['さみしい','しんみり','すこし あかるい','すすむ']},
-      {c:['Am','Dm','F','Am'], w:['さみしい','なみだ','しんみり','おわる']},
-      {c:['Am','Dm','G','C'], w:['さみしい','なみだ','すすむ','すこし あかるい']}
-    ],
-    pick:[['Am','さみしい'],['F','しんみり'],['C','すこし あかるい'],['G','すすむ'],['Dm','なみだ'],['Em','ためいき']]
-  },
-  {
-    id:'kurai', emoji:'🌙', name:'くらい', card:'#E4E4F4', tip:'よるの そら みたいな 音',
-    scale:[62,64,65,69,72,74,76,77],
-    pros:[
-      {c:['Dm','Am','F','Gm'], w:['くらい','しずか','ひろい','こわい']},
-      {c:['Dm','Gm','Am','Dm'], w:['くらい','こわい','どきっと','おわる']},
-      {c:['Dm','Am','Gm','F'], w:['くらい','しずか','こわい','すこし あかるい']}
-    ],
-    pick:[['Dm','くらい'],['Am','しずか'],['Gm','こわい'],['F','すこし あかるい'],['C','ながれる'],['Bb','ひろい']]
-  },
-  {
-    id:'fushigi', emoji:'✨', name:'ふしぎ', card:'#F3E8FF', tip:'ゆめの なか みたいな 音',
-    scale:[60,62,64,66,68,70,72,74],
-    pros:[
-      {c:['Cp','Dp','Ep','Cp'], w:['ふわふわ','きらきら','とける','かえってくる']},
-      {c:['Cp','Ep','Gsp','Fsp'], w:['ふわふわ','とける','しんとした','ゆれる']},
-      {c:['Dp','Cp','Gsp','Ep'], w:['きらきら','ふわふわ','しんとした','とける']}
-    ],
-    pick:[['Cp','ふわふわ'],['Dp','きらきら'],['Ep','とける'],['Fsp','ゆれる'],['Gsp','しんとした']]
-  },
-  {
-    id:'kakkoii', emoji:'🔥', name:'かっこいい', card:'#FFE7D6', tip:'ヒーロー みたいな 音',
-    scale:[64,67,69,70,71,74,76,79],
-    pros:[
-      {c:['Em','C','G','D'], w:['かっこいい','すすむ','かけだす','ちからづよい']},
-      {c:['Em','A','C','D'], w:['かっこいい','きめる','すすむ','ちからづよい']},
-      {c:['Em','G','A','Em'], w:['かっこいい','かけだす','どきどき','おわる']}
-    ],
-    pick:[['Em','かっこいい'],['C','すすむ'],['G','かけだす'],['D','ちからづよい'],['A','きめる'],['C7','どきどき']]
-  }
+var MOODS = [{id:'c', emoji:'🌳', name:'コード', card:'#EAF6FF', tip:'', scale:[60,62,64,65,67,69,71,72], pros:[], pick:[['C','ほっとする'],['Dm','しっとり'],['Em','そわそわ'],['F','おちつく'],['G','すすむ'],['Am','さみしい']]}];
+var PROGS = [
+ {id:'oudou', name:'王道進行', deg:'Ⅳ-Ⅴ-Ⅲm-Ⅵm', c:['F','G','Em','Am'], tip:'J-POPの サビで よく きく'},
+ {id:'komuro', name:'小室進行', deg:'Ⅵm-Ⅳ-Ⅴ-Ⅰ', c:['Am','F','G','C'], tip:'せつなくて もりあがる'},
+ {id:'canon', name:'カノン進行の まえはん', deg:'Ⅰ-Ⅴ-Ⅵm-Ⅲm', c:['C','G','Am','Em'], tip:'パッヘルベルの カノンの はじめ'},
+ {id:'axis', name:'アクシス進行', deg:'Ⅰ-Ⅴ-Ⅵm-Ⅳ', c:['C','G','Am','F'], tip:'せかいの ヒット曲で よく きく'},
+ {id:'fifties', name:'50年代進行', deg:'Ⅰ-Ⅵm-Ⅳ-Ⅴ', c:['C','Am','F','G'], tip:'むかしの ポップスの ひびき'},
+ {id:'setsunai', name:'せつない進行', deg:'Ⅵm-Ⅳ-Ⅰ-Ⅴ', c:['Am','F','C','G'], tip:'さみしさから はじまる'},
+ {id:'junkan', name:'循環コード', deg:'Ⅰ-Ⅵm-Ⅱm-Ⅴ', c:['C','Am','Dm','G'], tip:'ぐるぐる まわって もどる'},
+ {id:'twofive', name:'ツーファイブワン', deg:'Ⅱm-Ⅴ-Ⅰ', c:['Dm','G','C','C'], tip:'ジャズで おなじみの おわりかた'},
+ {id:'three', name:'スリーコード', deg:'Ⅰ-Ⅳ-Ⅴ-Ⅰ', c:['C','F','G','C'], tip:'いちばん きほんの 3つ'}
 ];
+function progById(id){ return PROGS.find(function(p){ return p.id === id; }); }
+function chordWord(c){ var p = MOODS[0].pick.find(function(x){return x[0] === c;}); return p ? p[1] : 'ひびき'; }
 
 // ことば → 絵文字
 var WORD_EMOJI = {
@@ -846,7 +800,7 @@ function moodObj(id){
 /* ============================================================
    2. 保存（localStorage）— 使えなくてもページは動く
    ============================================================ */
-var STORE_KEY = 'ongaku-kids-v1';
+var STORE_KEY = 'ongaku-chord-v1';
 var TITLE_MAX = 30;
 
 /* ---- 曲のタイトル（みじかく・1行に そろえる） ---- */
@@ -893,10 +847,7 @@ function sanitizeNote(n){
 
 function sanitizeSong(raw){
   if(!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
-  var i, mid = 'akarui';
-  if(typeof raw.mood === 'string'){
-    for(i = 0; i < MOODS.length; i++){ if(MOODS[i].id === raw.mood){ mid = raw.mood; break; } }
-  }
+  var i, mid = 'c';
   var mode = (raw.mode === 'jikkuri') ? 'jikkuri' : 'kantan';
   var tempo = (raw.tempo === 80 || raw.tempo === 120) ? raw.tempo : 100;
 
@@ -931,7 +882,7 @@ function sanitizeSong(raw){
            : ('k' + Date.now() + '_' + Math.floor(Math.random() * 1000));
   var seq = (typeof raw.seq === 'number' && isFinite(raw.seq)) ? raw.seq : 0;
   var t = (typeof raw.t === 'number' && isFinite(raw.t)) ? raw.t : 0;
-  return { id: id, seq: seq, mood: mid, chords: chords, words: words,
+  return { id: id, seq: seq, mood: mid, startChord: MOODS[0].pick.some(function(p){return p[0] === raw.startChord;}) ? raw.startChord : (MOODS[0].pick.some(function(p){return p[0] === chords[0];}) ? chords[0] : 'C'), progId: progById(raw.progId) ? raw.progId : '', chords: chords, words: words,
            tempo: tempo, notes: notes, mode: mode, t: t, title: cleanTitle(raw.title) };
 }
 
@@ -965,7 +916,7 @@ var store = loadStore();
 var state = {
   mode: 'kantan',          // 'kantan' | 'jikkuri'
   step: 0,
-  mood: null,              // きぶんの id
+  mood: 'c', startChord: '', progId: '',
   progressionIndex: 0,
   chords: ['C','G','Am','F'],
   words: ['ほっとする','はずむ','やさしい','おちつく'],
@@ -1006,7 +957,7 @@ function pushHistory(kind){
   var list = histOf(kind);
   if(kind === 'chords'){
     list.push({ chords: state.chords.slice(), words: state.words.slice(),
-                progressionIndex: state.progressionIndex });
+                progressionIndex: state.progressionIndex, progId: state.progId });
   } else {
     list.push({ notes: copyNotes(state.notes) });
   }
@@ -1022,6 +973,7 @@ function undo(kind){
     state.chords = (h.chords || ['C','G','Am','F']).slice();
     state.words = (h.words || ['ほっとする','はずむ','やさしい','おちつく']).slice();
     if(typeof h.progressionIndex === 'number') state.progressionIndex = h.progressionIndex;
+    state.progId = h.progId || ''; renderMap();
     if(state.step === 2) renderBars();
   } else {
     state.notes = copyNotes(h.notes);
@@ -1376,7 +1328,7 @@ function show(n){
   state.step = n;
   window.scrollTo(0, 0);
 
-  if(n === 2) renderBars();
+  if(n === 2){ renderBars(); renderMap(); }
   if(n === 3){ renderMelody(); afterNoteChange(); }
   if(n === 4) enterDone();
   if(n === 0) renderSaved();
@@ -1398,8 +1350,8 @@ function setMode(m){
   document.getElementById('modeKantan').classList.toggle('on', m === 'kantan');
   document.getElementById('modeJikkuri').classList.toggle('on', m === 'jikkuri');
   document.getElementById('modeHint').innerHTML = (m === 'kantan')
-    ? 'ばんそうは きぶんで きまるよ。音の ながさは みんな おなじ。'
-    : 'ばんそうの <ruby>和音<rt>わおん</rt></ruby>も、音の ながさも、じぶんで えらべるよ。';
+    ? 'しんこうを えらぼう。音の ながさは みんな おなじ。'
+    : 'しんこうの コードを 1つずつ かえられる。音の ながさも えらべる。';
   document.getElementById('lenRow').style.display = (m === 'jikkuri') ? 'flex' : 'none';
   if(m === 'kantan'){ state.noteLen = 1; syncLenRow(); }
   syncFitLockBtn();
@@ -1413,11 +1365,17 @@ document.getElementById('startBtn').addEventListener('click', function(){
   show(1);
 });
 
+function songProgressionName(song){
+  var m = moodObj(song.mood || MOODS[0].id), p = progById(song.progId);
+  var changed = p && Array.isArray(song.chords) && (song.chords.length !== p.c.length || p.c.some(function(c, i){ return song.chords[i] !== c; }));
+  return (p || m).name + (changed ? 'の アレンジ' : '');
+}
+
 function songLabelHtml(song){
   var m = moodObj(song.mood || MOODS[0].id);
   var t = cleanTitle(song.title);
   if(t){ return m.emoji + ' ' + escHtml(t); }
-  return m.emoji + ' ' + m.name + ' <ruby>曲<rt>きょく</rt></ruby> #' + song.seq;
+  return m.emoji + ' ' + escHtml(songProgressionName(song)) + ' #' + song.seq;
 }
 
 function renderSaved(){
@@ -1466,6 +1424,7 @@ function loadSong(song){
   state.mode = s.mode;
   setMode(state.mode);
   state.mood = s.mood;
+  state.startChord = s.startChord; state.progId = s.progId;
   state.chords = s.chords.slice();
   state.words = s.words.slice();
   state.tempo = s.tempo;
@@ -1486,49 +1445,75 @@ function loadSong(song){
 /* ============================================================
    7. きぶん
    ============================================================ */
+function drawChordCard(canvas, name){
+  var dpr = window.devicePixelRatio || 1, ctx = canvas.getContext('2d');
+  canvas.width = 120*dpr; canvas.height = 70*dpr; ctx.scale(dpr,dpr);
+  ctx.strokeStyle = '#B8B2CC'; ctx.lineWidth = 1;
+  for(var i=0;i<5;i++){ ctx.beginPath(); ctx.moveTo(12,15+i*8); ctx.lineTo(110,15+i*8); ctx.stroke(); }
+  scoreFillGlyph(ctx,'gClef',17,39,8,8,'#3b3552');
+  var names=['C','Dm','Em','F','G','Am'], root=names.indexOf(name), colors=['#FF8A7A','#FFA94D','#FFD43B','#8CE99A','#66D9E8','#74C0FC','#C77DFF'];
+  for(var j=0;j<3;j++){ var degree=root+j*2, y=55-degree*4;
+    if(degree===0){ctx.strokeStyle='#B8B2CC';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(65,y);ctx.lineTo(89,y);ctx.stroke();}
+    ctx.beginPath();ctx.fillStyle=colors[degree%7];ctx.ellipse(77,y,7,5,-0.2,0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(58,51,80,.55)';ctx.lineWidth=1.5;ctx.stroke();
+  }
+}
 function renderMoods(){
-  var box = document.getElementById('moods');
-  box.innerHTML = '';
-  MOODS.forEach(function(m){
-    var b = document.createElement('button');
-    b.className = 'mood' + (state.mood === m.id ? ' on' : '');
-    b.style.background = m.card;
-    b.innerHTML = '<span class="emo">' + m.emoji + '</span>' +
-                  '<span class="nm">' + m.name + '</span>' +
-                  '<span class="tp">' + m.tip + '</span>';
-    b.addEventListener('click', function(){ pickMood(m.id); });
-    box.appendChild(b);
+  var box=document.getElementById('moods'); box.innerHTML='';
+  MOODS[0].pick.forEach(function(pair){
+    var b=document.createElement('button'); b.className='mood'+(state.startChord===pair[0]?' on':''); b.style.background='#EAF6FF';
+    var root=['C','Dm','Em','F','G','Am'].indexOf(pair[0]); var sol=['ド','レ','ミ','ファ','ソ','ラ','シ'];
+    b.innerHTML='<span class="nm">'+pair[0]+'</span><canvas aria-hidden="true"></canvas><span class="tp">'+[sol[root],sol[(root+2)%7],sol[(root+4)%7]].join('・')+'</span><span class="tp">'+emojiOf(pair[1])+' '+pair[1]+'</span>';
+    b.addEventListener('click',function(){pickMood(pair[0]);}); box.appendChild(b); drawChordCard(b.querySelector('canvas'),pair[0]);
+  });
+  document.getElementById('toBanso').disabled=!state.startChord;
+}
+function pickMood(name){
+  if(state.startChord!==name){state.startChord=name;state.progId='';state.history.chords=[];}
+  renderMoods(); stopPlayback(); var c=ctxInit(), bus=regBus(c,c.createGain());bus.gain.value=.9;bus.connect(master);
+  var root=['C','Dm','Em','F','G','Am'].indexOf(name), scale=[60,62,64,65,67,69,71,72,74,76,77,79];
+  for(var i=0;i<3;i++) voiceMelody(c,bus,c.currentTime+.02+i*.16,scale[root+i*2],.15);
+  setTimeout(function(){dropBus(bus);try{bus.disconnect();}catch(e){}},1000);
+  setTimeout(function(){if(state.step===1 && state.startChord===name) previewChord(name);},480);
+}
+document.getElementById('diceMood').addEventListener('click',function(){var a=MOODS[0].pick.filter(function(p){return p[0]!==state.startChord;});pickMood(a[Math.floor(Math.random()*a.length)][0]);});
+document.getElementById('toBanso').addEventListener('click',function(){if(state.startChord) show(2);});
+function selectProg(p){
+  pushHistory('chords'); state.progId=p.id; state.chords=p.c.slice(); state.words=p.c.map(chordWord);
+  renderBars(); renderMap(); startPlayback('banso');
+}
+function drawMapLines(){
+  if(state.step!==2) return;
+  var map=document.getElementById('progMap'), svg=document.getElementById('mapLines');
+  var r=map.getBoundingClientRect(), root=document.getElementById('mapRoot').getBoundingClientRect();
+  svg.innerHTML=''; svg.setAttribute('viewBox','0 0 '+r.width+' '+r.height);
+  function line(d, w){ var path=document.createElementNS('http://www.w3.org/2000/svg','path'); path.setAttribute('d',d); path.setAttribute('fill','none'); path.setAttribute('stroke','#B3A6DA'); path.setAttribute('stroke-width',w); path.setAttribute('stroke-linecap','round'); svg.appendChild(path); }
+  /* 根 → 組の見出し（根の下へ幹をのばし、角を丸めて右へ） */
+  var tx=root.left+root.width/2-r.left, ty=root.bottom-r.top, k=10;
+  var titles=document.querySelectorAll('#mapGroups .mapGroupTitle');
+  titles.forEach(function(t){
+    var b=t.getBoundingClientRect(), y=b.top+b.height/2-r.top, x2=b.left-r.left;
+    line('M '+tx+' '+ty+' L '+tx+' '+(y-k)+' Q '+tx+' '+y+' '+(tx+k)+' '+y+' L '+x2+' '+y, 4);
+    /* 見出し → その組の進行カード */
+    var sx=x2+8, sy=b.bottom-r.top, el=t.nextElementSibling;
+    while(el && el.classList.contains('progCard')){
+      var c=el.getBoundingClientRect(), cy=c.top+Math.min(34,c.height/2)-r.top, cx=c.left-r.left;
+      line('M '+sx+' '+sy+' L '+sx+' '+(cy-8)+' Q '+sx+' '+cy+' '+(sx+8)+' '+cy+' L '+cx+' '+cy, 3);
+      el=el.nextElementSibling;
+    }
   });
 }
-
-function pickMood(id){
-  ctxInit();
-  state.mood = id;
-  var m = moodObj(id);
-  if(state.progressionIndex >= m.pros.length) state.progressionIndex = 0;
-  applyProgression();
-  renderMoods();
-  document.getElementById('toBanso').disabled = false;
-  previewChord(state.chords[0]);
+function renderMap(){
+  var groups=document.getElementById('mapGroups');groups.innerHTML='';document.getElementById('mapRoot').textContent=state.startChord;
+  [true,false].forEach(function(first){var list=PROGS.filter(function(p){return p.c.includes(state.startChord) && (p.c[0]===state.startChord)===first;});if(!list.length)return;
+    var title=document.createElement('div');title.className='mapGroupTitle';title.textContent=first?'ここから はじまる':'とちゅうで でてくる';groups.appendChild(title);
+    list.forEach(function(p){var card=document.createElement('div');card.className='card progCard'+(state.progId===p.id?' on':'');card.setAttribute('role','button');card.tabIndex=0;card.innerHTML='<strong>'+p.name+'</strong><div class="progTip">'+p.tip+'</div><div class="progNodes"></div><span class="degree adultOnly">'+p.deg+'</span>';
+      var nodes=card.querySelector('.progNodes');p.c.forEach(function(c,i){if(i){var a=document.createElement('span');a.className='arrow';a.textContent='→';nodes.appendChild(a);}var b=document.createElement('button');b.className='progNode'+(c===state.startChord?' root':'');b.style.background=CH[c].color;b.textContent=c;b.setAttribute('aria-label',c+'を きく');b.addEventListener('click',function(e){e.stopPropagation();previewChord(c);});nodes.appendChild(b);});
+      card.addEventListener('click',function(){selectProg(p);});card.addEventListener('keydown',function(e){if(e.target===card && (e.key==='Enter'||e.key===' ')){e.preventDefault();selectProg(p);}});groups.appendChild(card);
+    });
+  });document.getElementById('toMelody').disabled=!state.progId;requestAnimationFrame(drawMapLines);
 }
-
-function applyProgression(){
-  var m = moodObj(state.mood);
-  var p = m.pros[state.progressionIndex];
-  state.chords = p.c.slice();
-  state.words = p.w.slice();
-}
-
-document.getElementById('diceMood').addEventListener('click', function(){
-  var others = MOODS.filter(function(m){ return m.id !== state.mood; });
-  var pick = others[Math.floor(Math.random() * others.length)];
-  pickMood(pick.id);
-});
-
-document.getElementById('toBanso').addEventListener('click', function(){
-  if(!state.mood) return;
-  show(2);
-});
+window.addEventListener('resize',drawMapLines);
+if(window.ResizeObserver){ new ResizeObserver(function(){ drawMapLines(); }).observe(document.getElementById('mapGroups')); }
 
 /* ============================================================
    8. ばんそう
@@ -1546,9 +1531,9 @@ function renderBars(){
     b.style.setProperty('--bc', ch.color);
     b.innerHTML = '<span class="bnum">' + (i + 1) + 'つめの へや</span>' +
                   '<span class="bblock"></span>' +
+                  '<span class="bname">' + cn + '</span>' +
                   '<span class="bemoji">' + emojiOf(w) + '</span>' +
-                  '<span class="bword">' + w + '</span>' +
-                  '<span class="bname adultOnly">' + cn + '</span>';
+                  '<span class="bword">' + w + '</span>';
     if(state.mode === 'jikkuri'){
       b.addEventListener('click', function(){ openChordPanel(parseInt(this.dataset.bar, 10)); });
     } else {
@@ -1597,15 +1582,8 @@ function closeChordPanel(){
 document.getElementById('playBanso').addEventListener('click', function(){ togglePlay('banso'); });
 
 document.getElementById('diceProg').addEventListener('click', function(){
-  var m = moodObj(state.mood);
-  if(m.pros.length < 2) return;
-  var cur = state.progressionIndex;
-  var next = cur;
-  while(next === cur){ next = Math.floor(Math.random() * m.pros.length); }
-  pushHistory('chords');
-  state.progressionIndex = next;
-  applyProgression();
-  renderBars();
+  var list=PROGS.filter(function(p){return p.c.includes(state.startChord) && p.id!==state.progId;});
+  if(list.length) selectProg(list[Math.floor(Math.random()*list.length)]);
 });
 
 document.getElementById('undoChord').addEventListener('click', function(){
@@ -2020,7 +1998,7 @@ function syncTitleInputs(skip){
 
 function refreshDoneLabel(){
   document.getElementById('doneSub').innerHTML =
-    songLabelHtml({ mood: state.mood, seq: state.seq, title: state.title });
+    songLabelHtml({ mood: state.mood, progId: state.progId, seq: state.seq, title: state.title, chords: state.chords });
 }
 
 /* とっておいた 曲なら、のこっている ほうの タイトルも なおす（同じ 曲を ふやさない） */
@@ -2077,7 +2055,7 @@ document.getElementById('saveBtn').addEventListener('click', function(){
     id: 'k' + Date.now(),
     seq: state.seq,
     title: cleanTitle(state.title),
-    mood: (state.mood || 'akarui'),
+    mood: 'c', startChord: state.startChord, progId: state.progId,
     chords: state.chords.slice(),
     words: state.words.slice(),
     tempo: state.tempo,
@@ -2109,7 +2087,7 @@ document.getElementById('newBtn').addEventListener('click', function(){
 });
 
 function resetAll(){
-  state.mood = null;
+  state.mood = 'c'; state.startChord = ''; state.progId = '';
   state.progressionIndex = 0;
   state.chords = ['C','G','Am','F'];
   state.words = ['ほっとする','はずむ','やさしい','おちつく'];
@@ -3222,7 +3200,7 @@ function scoreTitleText(){
   var t = cleanTitle(state.title);
   if(t){ return t; }
   var m = moodObj(state.mood || MOODS[0].id);
-  return m.emoji + ' ' + m.name + ' きょく #' + state.seq;
+  return m.emoji + ' ' + songProgressionName(state) + ' #' + state.seq;
 }
 
 function scoreFileName(){
