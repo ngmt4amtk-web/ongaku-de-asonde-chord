@@ -1248,6 +1248,7 @@ function uiLoop(){
 }
 
 function stopPlayback(){
+  if(chordCardTimer){ clearTimeout(chordCardTimer); chordCardTimer = null; }
   if(player.timer){ clearInterval(player.timer); player.timer = null; }
   if(player.raf){ cancelAnimationFrame(player.raf); player.raf = null; }
   player.bus = null;
@@ -1336,6 +1337,7 @@ function show(n){
   state.step = n;
   window.scrollTo(0, 0);
 
+  if(n === 1) renderMoods();
   if(n === 2){ renderBars(); renderMap(); }
   if(n === 3){ renderMelody(); afterNoteChange(); }
   if(n === 4) enterDone();
@@ -1432,7 +1434,7 @@ function loadSong(song){
   state.mode = s.mode;
   setMode(state.mode);
   state.mood = s.mood;
-  state.startChord = s.startChord; state.progId = s.progId; state.path = s.chords.slice(); state.pick = '';
+  state.path = s.chords.slice(); state.startChord = state.path[0]; state.progId = s.progId; state.pick = '';
   state.chords = s.chords.slice();
   state.words = s.words.slice();
   state.tempo = s.tempo;
@@ -1511,17 +1513,22 @@ function nextOptions(path){
   });
   var list=order.map(function(c){ var o=map[c]; o.leads.sort(function(a,b){ return (b.exact?1:0)-(a.exact?1:0); }); return o; });
   list.sort(function(a,b){ return ((b.exact?1:0)-(a.exact?1:0)) || (b.leads.length-a.leads.length); });
+  if(!list.length){
+    /* 有名な 進行の 道から はずれた 並び（じっくりで さしかえた 曲など）は、6つの コードを そのまま 出す */
+    list = MOODS[0].pick.map(function(pr){ return {chord:pr[0], leads:[], exact:false}; });
+  }
   return list;
 }
 /* カードを おした ときの 音（1音ずつ → 和音） */
+var chordCardTimer=null;
 function playChordCard(name){
   stopPlayback(); var c=ctxInit(), bus=regBus(c,c.createGain()); bus.gain.value=.9; bus.connect(master);
   var root=['C','Dm','Em','F','G','Am'].indexOf(name), scale=[60,62,64,65,67,69,71,72,74,76,77,79];
   if(root<0){ dropBus(bus); previewChord(name); return; }
   for(var i=0;i<3;i++) voiceMelody(c,bus,c.currentTime+.02+i*.16,scale[root+i*2],.15);
   setTimeout(function(){dropBus(bus);try{bus.disconnect();}catch(e){}},1000);
-  var step=state.step;
-  setTimeout(function(){ if(state.step===step) previewChord(name); },480);
+  if(chordCardTimer) clearTimeout(chordCardTimer);
+  chordCardTimer=setTimeout(function(){ chordCardTimer=null; previewChord(name); },480);
 }
 /* 並びが 4つ そろったら 4つの へやに 入れる */
 function applyPath(){
@@ -1532,6 +1539,7 @@ function applyPath(){
 }
 function decidePick(){
   if(!state.pick || state.path.length>=4) return;
+  if(chordCardTimer){ clearTimeout(chordCardTimer); chordCardTimer=null; }
   state.history.chords=[];
   state.path.push(state.pick); state.pick='';
   applyPath(); renderMap(); renderBars();
@@ -1586,6 +1594,7 @@ function renderMap(){
       card.setAttribute('role','button'); card.tabIndex=0;
       var leads=o.leads.slice(0,2).map(function(l){ return l.exact?('<b>'+l.p.name+'</b>'):(l.p.name+'の ながれ'); }).join('<br>');
       if(o.leads.length>2) leads+='<br>ほか '+(o.leads.length-2)+'つ';
+      if(!o.leads.length) leads='じゆうに えらぶ';
       card.innerHTML='<canvas aria-hidden="true"></canvas><div><div class="optName">'+o.chord+'</div><div class="optLead">'+leads+'</div></div>';
       card.addEventListener('click',function(){ selectPick(o.chord); });
       card.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); selectPick(o.chord); } });
@@ -1663,6 +1672,7 @@ function openChordPanel(bar){
       state.chords[bar] = btn.dataset.cn;
       state.words[bar] = btn.dataset.w;
       state.path = state.chords.slice();
+      state.startChord = state.chords[0];
       var hit = matchProg(state.chords); state.progId = hit ? hit.p.id : '';
       closeChordPanel();
       renderBars();
@@ -1701,7 +1711,7 @@ document.getElementById('diceProg').addEventListener('click', function(){
     }
     if(path.length === 4 && path.join(' ') !== before){ break; }
   }
-  if(path.length !== 4) return;
+  if(path.length !== 4 || path.join(' ') === before) return;
   pushHistory('chords');
   state.path = path; state.pick = '';
   applyPath(); renderMap(); renderBars(); startPlayback('banso');
@@ -1713,6 +1723,7 @@ document.getElementById('undoChord').addEventListener('click', function(){
     /* じっくりの さしかえ・おまかせの つくりなおしを もどす */
     undo('chords');
     state.path = state.chords.slice();
+    state.startChord = state.path[0];
   } else if(state.path.length > 1){
     stopPlayback();
     state.path.pop();
