@@ -218,7 +218,7 @@ body.adult .glabel b.adultOnly{display:block}
 .titleInput:focus{outline:none;border-color:#C9BFE0}
 .titleInput::placeholder{color:#9b93b4}
 .mood canvas{width:120px;height:70px;max-width:100%}
-.map{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:start}.mapGroups .progCard{margin-left:18px}.mapGroupTitle{position:relative;z-index:1;margin-top:8px}.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mapRoot,.mapGroups{position:relative}.mapRoot{align-self:start;background:#DCEEFF;border-radius:50%;width:60px;height:60px;display:grid;place-items:center;font-weight:700}.mapGroups{min-width:0}.mapGroupTitle{display:inline-block;background:#F3EFFF;border-radius:18px;padding:4px 10px;font-size:15px}.progCard{cursor:pointer;border:4px solid transparent;padding:10px;margin:8px 0}.progCard.on{border-color:#7C6BF0;box-shadow:0 0 0 4px rgba(124,107,240,.16)}.progCard strong{font-size:19px}.progTip{font-size:14px;color:#7b7298}.progNodes{display:flex;align-items:center;justify-content:space-between;gap:0}.progNode{min-width:44px;min-height:44px;width:44px;height:44px;padding:0;border-radius:50%;font-size:15px;border:3px solid transparent;box-shadow:none}.progNode.root{border-color:#7C6BF0}.arrow{font-size:13px}.degree{font-size:13px;color:#7b7298}
+.map{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:start}.mapGroups .progCard{margin-left:18px}.mapGroupTitle{position:relative;z-index:1;margin-top:8px}.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mapRoot,.mapGroups{position:relative}.mapRoot{align-self:start;background:#DCEEFF;border-radius:50%;width:60px;height:60px;display:grid;place-items:center;font-weight:700}.mapGroups{min-width:0}.mapGroupTitle{display:inline-block;background:#F3EFFF;border-radius:18px;padding:4px 10px;font-size:15px}.progBar{position:sticky;bottom:10px;z-index:15;display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:8px 10px;margin-top:12px;box-shadow:0 6px 20px rgba(60,50,90,.22)}.progBar.hide{display:none}.progBar span{flex:1 1 auto;min-width:0;font-size:18px;font-weight:700;line-height:1.3}.progBar .big{display:inline-block;width:auto;flex:0 0 auto;font-size:20px;padding:12px 14px;min-height:56px}.progCard{cursor:pointer;border:4px solid transparent;padding:10px;margin:8px 0}.progCard.on{border-color:#7C6BF0;box-shadow:0 0 0 4px rgba(124,107,240,.16)}.progCard strong{font-size:19px}.progTip{font-size:14px;color:#7b7298}.progNodes{display:flex;align-items:center;justify-content:space-between;gap:0}.progNode{min-width:44px;min-height:44px;width:44px;height:44px;padding:0;border-radius:50%;font-size:15px;border:3px solid transparent;box-shadow:none}.progNode.root{border-color:#7C6BF0}.arrow{font-size:13px}.degree{font-size:13px;color:#7b7298}
 </style>
 </head>
 <body>
@@ -277,6 +277,7 @@ body.adult .glabel b.adultOnly{display:block}
     <h2>有名な <ruby>進行<rt>しんこう</rt></ruby>を えらぶ</h2>
     <p class="mini">えらんだ コードから えだが のびているよ。えだの コードを おすと 音が なる。えだを えらぶと 4つの へやに はいるよ。</p>
     <div class="map" id="progMap"><svg id="mapLines" aria-hidden="true"></svg><div class="mapRoot" id="mapRoot"></div><div class="mapGroups" id="mapGroups"></div></div>
+    <div class="progBar hide" id="progBar"><span id="progBarName"></span><button class="big blue" id="progBarGo">メロディへ ▶</button></div>
     <div class="bars" id="bars"></div>
     <div class="chordPanel hide" id="chordPanel"></div>
     <button class="big" id="playBanso" style="margin-top:12px">▶ きいてみる</button>
@@ -767,9 +768,9 @@ var PROGS = [
  {id:'canon', name:'カノン進行の まえはん', deg:'Ⅰ-Ⅴ-Ⅵm-Ⅲm', c:['C','G','Am','Em'], tip:'パッヘルベルの カノンの はじめ'},
  {id:'axis', name:'アクシス進行', deg:'Ⅰ-Ⅴ-Ⅵm-Ⅳ', c:['C','G','Am','F'], tip:'せかいの ヒット曲で よく きく'},
  {id:'fifties', name:'50年代進行', deg:'Ⅰ-Ⅵm-Ⅳ-Ⅴ', c:['C','Am','F','G'], tip:'むかしの ポップスの ひびき'},
- {id:'setsunai', name:'せつない進行', deg:'Ⅵm-Ⅳ-Ⅰ-Ⅴ', c:['Am','F','C','G'], tip:'さみしさから はじまる'},
+ {id:'setsunai', name:'6415進行', deg:'Ⅵm-Ⅳ-Ⅰ-Ⅴ', c:['Am','F','C','G'], tip:'さみしさから はじまる'},
  {id:'junkan', name:'循環コード', deg:'Ⅰ-Ⅵm-Ⅱm-Ⅴ', c:['C','Am','Dm','G'], tip:'ぐるぐる まわって もどる'},
- {id:'twofive', name:'ツーファイブワン', deg:'Ⅱm-Ⅴ-Ⅰ', c:['Dm','G','C','C'], tip:'ジャズで おなじみの おわりかた'},
+ {id:'twofive', name:'ツーファイブワン', deg:'Ⅱm-Ⅴ-Ⅰ-Ⅰ', c:['Dm','G','C','C'], tip:'ジャズで おなじみの おわりかた'},
  {id:'three', name:'スリーコード', deg:'Ⅰ-Ⅳ-Ⅴ-Ⅰ', c:['C','F','G','C'], tip:'いちばん きほんの 3つ'}
 ];
 function progById(id){ return PROGS.find(function(p){ return p.id === id; }); }
@@ -1517,9 +1518,10 @@ function renderMap(){
       var nodes=card.querySelector('.progNodes');p.c.forEach(function(c,i){if(i){var a=document.createElement('span');a.className='arrow';a.textContent='→';nodes.appendChild(a);}var b=document.createElement('button');b.className='progNode'+(c===state.startChord?' root':'');b.style.background=CH[c].color;b.textContent=c;b.setAttribute('aria-label',c+'を きく');b.addEventListener('click',function(e){e.stopPropagation();previewChord(c);});nodes.appendChild(b);});
       card.addEventListener('click',function(){selectProg(p);});card.addEventListener('keydown',function(e){if(e.target===card && (e.key==='Enter'||e.key===' ')){e.preventDefault();selectProg(p);}});groups.appendChild(card);
     });
-  });document.getElementById('toMelody').disabled=!state.progId;requestAnimationFrame(drawMapLines);
+  });document.getElementById('toMelody').disabled=!state.progId;(function(){var bar=document.getElementById('progBar'),pp=progById(state.progId);bar.classList.toggle('hide',!pp);document.getElementById('progBarName').textContent=pp?('✓ '+pp.name):'';})();requestAnimationFrame(drawMapLines);
 }
 window.addEventListener('resize',drawMapLines);
+document.getElementById('progBarGo').addEventListener('click',function(){ if(!state.progId) return; stopPlayback(); show(3); });
 if(window.ResizeObserver){ new ResizeObserver(function(){ drawMapLines(); }).observe(document.getElementById('mapGroups')); }
 
 /* ============================================================
@@ -1528,6 +1530,13 @@ if(window.ResizeObserver){ new ResizeObserver(function(){ drawMapLines(); }).obs
 function renderBars(){
   var box = document.getElementById('bars');
   box.innerHTML = '';
+  /* 進行を えらぶ までは へやを 出さない（えらんで いない 進行が 鳴らない ように） */
+  document.getElementById('playBanso').disabled = !state.progId;
+  if(!state.progId){
+    box.innerHTML = '<p class="hint" style="grid-column:1/-1;text-align:center">うえの えだから <ruby>進行<rt>しんこう</rt></ruby>を えらぶと、ここに 4つの へやが でるよ</p>';
+    closeChordPanel();
+    return;
+  }
   for(var i = 0; i < 4; i++){
     var cn = state.chords[i];
     var ch = CH[cn] || CH.C;
@@ -1561,7 +1570,7 @@ function openChordPanel(bar){
     var cn = pair[0], w = pair[1];
     var col = (CH[cn] || CH.C).color;
     html += '<button class="chordBtn" data-cn="' + cn + '" data-w="' + w + '" data-bar="' + bar + '" style="--bc:' + col + '">' +
-            '<i></i><span>' + w + '<span class="bname adultOnly">' + cn + '</span></span></button>';
+            '<i></i><span><b style="margin-right:6px">' + cn + '</b>' + w + '</span></button>';
   });
   html += '</div>';
   panel.innerHTML = html;
@@ -1587,7 +1596,7 @@ function closeChordPanel(){
   panel.innerHTML = '';
 }
 
-document.getElementById('playBanso').addEventListener('click', function(){ togglePlay('banso'); });
+document.getElementById('playBanso').addEventListener('click', function(){ if(!state.progId) return; togglePlay('banso'); });
 
 document.getElementById('diceProg').addEventListener('click', function(){
   var list=PROGS.filter(function(p){return p.c.includes(state.startChord) && p.id!==state.progId;});
