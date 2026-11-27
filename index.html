@@ -963,6 +963,10 @@ function pushHistory(kind){
   }
   if(list.length > 50) list.shift();
 }
+/* 再生中に 曲が かわったら、いまの 形で 鳴らし直す（古い 形の まま 鳴りつづけない） */
+function replayIfPlaying(){
+  if(player.on && player.kind){ startPlayback(player.kind); }
+}
 function undo(kind){
   kind = (kind === 'chords') ? 'chords' : 'notes';
   var list = histOf(kind);
@@ -975,9 +979,11 @@ function undo(kind){
     if(typeof h.progressionIndex === 'number') state.progressionIndex = h.progressionIndex;
     state.progId = h.progId || ''; renderMap();
     if(state.step === 2) renderBars();
+    replayIfPlaying();
   } else {
     state.notes = copyNotes(h.notes);
     if(state.step === 3) afterNoteChange();
+    replayIfPlaying();
   }
   return true;
 }
@@ -1435,6 +1441,7 @@ function loadSong(song){
   state.savedId = s.id;
   state.half = 0;
   state.restMode = false;
+  (function(b){ if(b){ b.classList.remove('on'); b.textContent = '🌙 やすみ'; b.style.background = ''; } })(document.getElementById('restBtn'));
   state.history = { chords: [], notes: [] };
   syncTempo();
   syncLenRow();
@@ -1541,7 +1548,7 @@ function renderBars(){
     }
     box.appendChild(b);
   }
-  if(state.mode !== 'jikkuri') closeChordPanel();
+  closeChordPanel();
 }
 
 function openChordPanel(bar){
@@ -1566,7 +1573,8 @@ function openChordPanel(bar){
       state.words[bar] = btn.dataset.w;
       closeChordPanel();
       renderBars();
-      previewChord(btn.dataset.cn);
+      replayIfPlaying();
+      if(!player.on) previewChord(btn.dataset.cn);
     });
   });
 
@@ -1866,6 +1874,7 @@ document.getElementById('clearMel').addEventListener('click', function(){
     pushHistory('notes');
     state.notes = new Array(16).fill(null);
     afterNoteChange();
+    replayIfPlaying();
   });
 });
 document.getElementById('autoMel').addEventListener('click', function(){
